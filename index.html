@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual da Equipe — Jarbas Web & Jarbas GPT · MDX LegalTech</title>
+<style>
+:root{
+  --bg:#12100e;
+  --bg-2:#1a1714;
+  --surface:#1f1b17;
+  --surface-2:#26211c;
+  --surface-3:#2e2722;
+  --border:#3a322b;
+  --border-strong:#4a3f36;
+  --text:#f4ede4;
+  --text-muted:#a89e92;
+  --text-dim:#7a7167;
+  --primary:#20c997;
+  --primary-soft:rgba(32,201,151,0.12);
+  --primary-border:rgba(32,201,151,0.35);
+  --warning:#f59e0b;
+  --warning-soft:rgba(245,158,11,0.12);
+  --warning-border:rgba(245,158,11,0.35);
+  --danger:#ef4444;
+  --danger-soft:rgba(239,68,68,0.12);
+  --danger-border:rgba(239,68,68,0.35);
+  --success:#22c55e;
+  --success-soft:rgba(34,197,94,0.12);
+  --info:#5bc4f5;
+  --info-soft:rgba(91,196,245,0.12);
+  --purple:#a78bfa;
+  --purple-soft:rgba(167,139,250,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Helvetica Neue',-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.65;
+  padding:0;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(32,201,151,0.05), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(167,139,250,0.04), transparent 40%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:24px}
+h1,h2,h3,h4{font-family:'Manrope','Inter',sans-serif;font-weight:700;line-height:1.25;color:var(--text)}
+h1{font-size:2.4rem;letter-spacing:-0.02em}
+h2{font-size:1.55rem;margin-bottom:12px}
+h3{font-size:1.2rem;margin-bottom:10px;color:var(--primary)}
+h4{font-size:1.02rem;margin-bottom:8px}
+p{margin-bottom:12px;color:var(--text)}
+strong{color:var(--text);font-weight:600}
+em{color:var(--text-muted);font-style:italic}
+code,.mono{font-family:'JetBrains Mono','SF Mono',Menlo,monospace;font-size:0.88em}
+ul,ol{padding-left:22px;margin-bottom:12px}
+li{margin-bottom:6px;color:var(--text)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:64px 24px 48px;
+  margin-bottom:28px;
+  background:linear-gradient(180deg, rgba(32,201,151,0.06), transparent);
+  border-bottom:1px solid var(--border);
+}
+.monogram{
+  display:inline-block;
+  width:96px;height:96px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--primary), #1a8a6a);
+  color:#0a0a0a;
+  font-family:'Manrope',sans-serif;
+  font-weight:800;
+  font-size:2.4rem;
+  line-height:96px;
+  text-align:center;
+  margin-bottom:18px;
+  box-shadow:0 8px 32px rgba(32,201,151,0.25);
+  letter-spacing:-0.05em;
+}
+.hero h1{
+  background:linear-gradient(135deg, var(--primary), var(--info));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:10px;
+}
+.hero-sub{
+  color:var(--text-muted);
+  font-size:1.08rem;
+  margin-bottom:18px;
+  max-width:680px;
+  margin-left:auto;margin-right:auto;
+}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.badge{
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.3px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.b-primary{background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary-border)}
+.b-info{background:var(--info-soft);color:var(--info);border:1px solid rgba(91,196,245,0.3)}
+.b-purple{background:var(--purple-soft);color:var(--purple);border:1px solid rgba(167,139,250,0.3)}
+.b-warning{background:var(--warning-soft);color:var(--warning);border:1px solid var(--warning-border)}
+
+/* TOC */
+.toc{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px 26px;
+  margin:28px 0;
+  backdrop-filter:blur(6px);
+}
+.toc h3{margin-bottom:14px;font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted)}
+.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.toc ol li{
+  margin:0;
+  padding:6px 8px;
+  border-radius:6px;
+  font-size:0.92rem;
+  transition:background 0.15s;
+}
+.toc ol li:hover{background:var(--surface-2)}
+.toc ol li a{color:var(--text);display:block}
+.toc ol li::before{
+  content:counter(toc-counter,decimal-leading-zero) ".";
+  counter-increment:toc-counter;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--primary);
+  font-size:0.78rem;
+  margin-right:8px;
+  opacity:0.7;
+}
+.toc ol{counter-reset:toc-counter}
+@media(max-width:640px){.toc ol{grid-template-columns:1fr}}
+
+/* SECTIONS */
+section{margin:48px 0;scroll-margin-top:24px}
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding-bottom:14px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--border);
+}
+.section-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.8rem;
+  font-weight:600;
+  color:var(--primary);
+  background:var(--primary-soft);
+  padding:4px 10px;
+  border-radius:6px;
+  border:1px solid var(--primary-border);
+}
+.section-icon{font-size:1.5rem;line-height:1}
+
+/* CARDS */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px 24px;
+  margin-bottom:16px;
+  transition:transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.card:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,0.2)}
+.card h3{margin-top:0}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media(max-width:768px){.card-row{grid-template-columns:1fr}}
+
+/* CHANNEL DIAGRAM (4 canais) */
+.channels{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin:22px 0;
+}
+@media(max-width:768px){.channels{grid-template-columns:repeat(2,1fr)}}
+.channel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 14px;
+  text-align:center;
+}
+.channel.highlight{
+  border-color:var(--primary);
+  background:linear-gradient(180deg, var(--primary-soft), var(--surface));
+  box-shadow:0 4px 20px rgba(32,201,151,0.15);
+}
+.channel-icon{font-size:1.8rem;margin-bottom:8px;display:block}
+.channel-name{font-weight:600;font-size:0.95rem;color:var(--text);margin-bottom:4px}
+.channel-tech{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-dim)}
+
+/* COMPARISON CARDS (Web vs GPT) */
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media(max-width:768px){.compare-wrap{grid-template-columns:1fr}}
+.compare-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+}
+.compare-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+}
+.compare-card.claude::before{background:linear-gradient(90deg,#d97757,#c46540)}
+.compare-card.gpt::before{background:linear-gradient(90deg,#10a37f,#0d8a68)}
+.compare-card h3{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--text)}
+.compare-card .platform{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-dim);margin-bottom:14px}
+.compare-card ul{padding-left:18px;margin:12px 0}
+.compare-card li{font-size:0.92rem;margin-bottom:6px}
+.compare-card .who{
+  background:var(--surface-2);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:0.85rem;
+  color:var(--text-muted);
+  margin-top:14px;
+}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+th{
+  background:var(--surface-2);
+  padding:11px 14px;
+  text-align:left;
+  font-size:0.74rem;
+  text-transform:uppercase;
+  letter-spacing:0.6px;
+  color:var(--text-muted);
+  font-weight:600;
+  border-bottom:1px solid var(--border);
+}
+td{
+  padding:11px 14px;
+  border-bottom:1px solid var(--border);
+  color:var(--text);
+  vertical-align:top;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.015)}
+td.center,th.center{text-align:center}
+td.mono{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--info)}
+
+/* CALLOUTS */
+.callout{
+  border-radius:12px;
+  padding:18px 22px;
+  margin:18px 0;
+  border-left:4px solid;
+  display:flex;
+  gap:14px;
+}
+.callout-icon{font-size:1.4rem;line-height:1.2;flex-shrink:0}
+.callout-body{flex:1}
+.callout-body h4{margin-bottom:6px}
+.callout-body p:last-child{margin-bottom:0}
+.cl-warning{background:var(--warning-soft);border-color:var(--warning)}
+.cl-warning h4{color:var(--warning)}
+.cl-danger{background:var(--danger-soft);border-color:var(--danger)}
+.cl-danger h4{color:var(--danger)}
+.cl-success{background:var(--success-soft);border-color:var(--success)}
+.cl-success h4{color:var(--success)}
+.cl-info{background:var(--info-soft);border-color:var(--info)}
+.cl-info h4{color:var(--info)}
+.cl-primary{background:var(--primary-soft);border-color:var(--primary)}
+.cl-primary h4{color:var(--primary)}
+
+/* COMMAND CARDS */
+.cmd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+@media(max-width:768px){.cmd-grid{grid-template-columns:1fr}}
+.cmd-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 20px;
+  transition:all 0.18s;
+}
+.cmd-card:hover{
+  border-color:var(--primary);
+  box-shadow:0 6px 24px rgba(32,201,151,0.12);
+  transform:translateY(-2px);
+}
+.cmd-name{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  background:var(--bg-2);
+  color:var(--primary);
+  padding:4px 10px;
+  border-radius:6px;
+  font-size:0.95rem;
+  font-weight:600;
+  margin-bottom:10px;
+  border:1px solid var(--primary-border);
+}
+.cmd-what{font-size:0.92rem;color:var(--text);margin-bottom:6px}
+.cmd-when{font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;font-style:italic}
+.cmd-example{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;
+  line-height:1.55;
+  margin-top:10px;
+  color:var(--text-muted);
+  white-space:pre-wrap;
+  overflow-x:auto;
+}
+
+/* CHAT MOCK */
+.chat{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin:14px 0;
+  font-size:0.9rem;
+}
+.chat-msg{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+  align-items:flex-start;
+}
+.chat-msg:last-child{margin-bottom:0}
+.chat-avatar{
+  width:34px;height:34px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.78rem;
+  flex-shrink:0;
+  font-family:'Manrope',sans-serif;
+}
+.chat-avatar.user{background:var(--surface-3);color:var(--text)}
+.chat-avatar.bot{background:linear-gradient(135deg,var(--primary),#1a8a6a);color:#0a0a0a}
+.chat-bubble{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+  flex:1;
+  line-height:1.55;
+  white-space:pre-wrap;
+  font-size:0.88rem;
+}
+.chat-msg.user .chat-bubble{background:var(--surface-2)}
+.chat-msg.bot .chat-bubble{background:linear-gradient(180deg,var(--surface),var(--surface-2));border-color:var(--primary-border)}
+.chat-name{font-size:0.7rem;color:var(--text-dim);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+
+/* PIPELINE */
+.pipeline{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.step{
+  display:flex;
+  gap:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 18px;
+  align-items:flex-start;
+}
+.step-num{
+  width:30px;height:30px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#0a0a0a;
+  font-weight:700;
+  font-family:'Manrope',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:0.92rem;
+}
+.step-body{flex:1}
+.step-title{font-weight:600;margin-bottom:4px;font-size:1rem}
+.step-desc{font-size:0.88rem;color:var(--text-muted)}
+
+/* PERSONA LIST */
+.persona-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+.persona-item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.persona-tag{
+  font-family:'JetBrains Mono',monospace;
+  background:var(--primary-soft);
+  color:var(--primary);
+  padding:3px 8px;
+  border-radius:6px;
+  font-size:0.78rem;
+  font-weight:600;
+  border:1px solid var(--primary-border);
+}
+.persona-meta{font-size:0.82rem;color:var(--text-muted)}
+
+/* RULE LIST */
+.rules{display:grid;gap:8px;margin:14px 0}
+.rule{
+  display:flex;gap:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:3px solid var(--primary);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:0.9rem;
+}
+.rule-id{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--primary);
+  font-weight:600;
+  font-size:0.82rem;
+  min-width:48px;
+}
+.rule-desc{flex:1;color:var(--text)}
+.rule.critical{border-left-color:var(--danger)}
+.rule.critical .rule-id{color:var(--danger)}
+
+/* DO / DONT */
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:768px){.dodont{grid-template-columns:1fr}}
+.dont-list{
+  background:var(--danger-soft);
+  border:1px solid var(--danger-border);
+  border-radius:10px;
+  padding:16px 20px;
+}
+.do-list{
+  background:var(--success-soft);
+  border:1px solid rgba(34,197,94,0.3);
+  border-radius:10px;
+  padding:16px 20px;
+}
+.dodont h4{margin-bottom:10px}
+.dont-list h4{color:var(--danger)}
+.do-list h4{color:var(--success)}
+.dodont ul{list-style:none;padding:0}
+.dodont li{padding-left:22px;position:relative;margin-bottom:6px;font-size:0.9rem}
+.dont-list li::before{content:"✕";position:absolute;left:0;color:var(--danger);font-weight:700}
+.do-list li::before{content:"✓";position:absolute;left:0;color:var(--success);font-weight:700}
+
+/* TIPS */
+.tips{display:grid;gap:10px;margin:14px 0}
+.tip{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 18px;
+  display:flex;gap:14px;
+  align-items:flex-start;
+}
+.tip-num{
+  background:var(--info-soft);
+  color:var(--info);
+  border:1px solid rgba(91,196,245,0.3);
+  font-family:'JetBrains Mono',monospace;
+  padding:4px 10px;
+  border-radius:6px;
+  font-size:0.82rem;
+  font-weight:600;
+  flex-shrink:0;
+}
+.tip-body{flex:1}
+.tip-title{font-weight:600;margin-bottom:4px;font-size:0.95rem}
+.tip-desc{font-size:0.88rem;color:var(--text-muted)}
+
+/* ASCII DIAGRAM */
+.ascii{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;
+  line-height:1.5;
+  color:var(--primary);
+  overflow-x:auto;
+  white-space:pre;
+  margin:14px 0;
+}
+
+/* TRAINING STATS */
+.train-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.train-stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 16px;
+  text-align:center;
+}
+.train-num{
+  font-family:'Manrope',sans-serif;
+  font-size:2rem;
+  font-weight:800;
+  color:var(--primary);
+  line-height:1;
+  margin-bottom:4px;
+}
+.train-lbl{font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px}
+
+/* CONTACT */
+.contact-card{
+  background:linear-gradient(135deg, var(--surface), var(--surface-2));
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  padding:24px 28px;
+  margin:18px 0;
+}
+.contact-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.contact-name{font-weight:600;color:var(--text)}
+.contact-channel{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  color:var(--primary);
+  background:var(--bg-2);
+  padding:3px 10px;
+  border-radius:6px;
+  border:1px solid var(--border);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px 24px 60px;
+  margin-top:60px;
+  border-top:1px solid var(--border);
+  color:var(--text-dim);
+  font-size:0.85rem;
+}
+footer .footer-brand{color:var(--primary);font-weight:600;margin-bottom:6px;font-family:'Manrope',sans-serif;font-size:0.95rem}
+
+/* SCROLL TO TOP */
+.scroll-top{
+  position:fixed;
+  bottom:24px;right:24px;
+  width:46px;height:46px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#0a0a0a;
+  border:none;
+  cursor:pointer;
+  font-size:1.3rem;
+  font-weight:700;
+  box-shadow:0 6px 20px rgba(32,201,151,0.35);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:50;
+  transition:transform 0.15s;
+}
+.scroll-top:hover{transform:translateY(-3px)}
+.scroll-top.visible{display:flex}
+
+/* MISC */
+.kbd{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.82em;
+  background:var(--bg-2);
+  border:1px solid var(--border-strong);
+  border-bottom-width:2px;
+  border-radius:5px;
+  padding:1px 7px;
+  color:var(--primary);
+}
+.tag{
+  display:inline-block;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  padding:2px 8px;
+  border-radius:6px;
+  font-size:0.75rem;
+  color:var(--text-muted);
+  margin-right:4px;
+}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="monogram">OL</div>
+  <h1>Conheça o Jarbas — agora também na Web</h1>
+  <p class="hero-sub">Manual da equipe MDX LegalTech para usar a OlivIA via Claude e ChatGPT, direto pelo navegador.</p>
+  <div class="badges">
+    <span class="badge b-primary">Manual v1</span>
+    <span class="badge b-info">2026-04-25</span>
+    <span class="badge b-purple">Para a equipe</span>
+    <span class="badge b-warning">Leitura: 12 min</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <h3>Índice</h3>
+  <ol>
+    <li><a href="#oque">O que é a OlivIA</a></li>
+    <li><a href="#versoes">As 2 versões web</a></li>
+    <li><a href="#primeira">Primeira interação (persona)</a></li>
+    <li><a href="#comandos">Os 8 comandos</a></li>
+    <li><a href="#peticao">Gerar uma petição passo a passo</a></li>
+    <li><a href="#triagem">Triagem de intimação</a></li>
+    <li><a href="#treinada">Como ela foi treinada</a></li>
+    <li><a href="#regras">Regras que ela segue</a></li>
+    <li><a href="#nao-faz">O que ela NÃO faz</a></li>
+    <li><a href="#cegueira">Cegueira financeira (LGPD)</a></li>
+    <li><a href="#quando">Quando usar Web vs MdFlow vs Telegram</a></li>
+    <li><a href="#dicas">Dicas de uso</a></li>
+    <li><a href="#errar">Quando ela errar</a></li>
+    <li><a href="#privacidade">Privacidade</a></li>
+    <li><a href="#roadmap">Próximos passos</a></li>
+    <li><a href="#contato">Contato e suporte</a></li>
+  </ol>
+</nav>
+
+<!-- 1. O QUE É -->
+<section id="oque">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-icon">🤖</span>
+    <h2>O que é a OlivIA</h2>
+  </div>
+
+  <p>A <strong>OlivIA</strong> é a inteligência artificial jurídica do escritório, treinada nos <strong>nossos modelos</strong> de petição, blocos de texto, jurisprudências reais e playbooks construídos pela equipe ao longo do tempo. Ela não é uma IA genérica — ela <em>conhece o estilo da casa</em>.</p>
+
+  <p>Hoje a OlivIA já existe em <strong>3 lugares</strong>:</p>
+  <ul>
+    <li>Dentro do <strong>MdFlow</strong> (rota <code>/olivia</code>) — gera DOCX final formatado para protocolo OAB</li>
+    <li>No <strong>terminal do Mac</strong> (MdOs CLI) — para uso técnico/avançado</li>
+    <li>No <strong>Telegram</strong> (<code>@olivia_mdbot</code>) — para mobilidade e quando você está fora do escritório</li>
+  </ul>
+
+  <p>Agora ela ganhou <strong>2 versões web</strong> que rodam pelo navegador — perfeitas para quando você não está no MdFlow mas precisa de uma petição rápida, uma triagem ou uma consulta:</p>
+
+  <div class="channels">
+    <div class="channel">
+      <span class="channel-icon">🖥️</span>
+      <div class="channel-name">MdFlow</div>
+      <div class="channel-tech">/olivia</div>
+    </div>
+    <div class="channel">
+      <span class="channel-icon">⌨️</span>
+      <div class="channel-name">Terminal</div>
+      <div class="channel-tech">MdOs CLI</div>
+    </div>
+    <div class="channel">
+      <span class="channel-icon">📱</span>
+      <div class="channel-name">Telegram</div>
+      <div class="channel-tech">@olivia_mdbot</div>
+    </div>
+    <div class="channel highlight">
+      <span class="channel-icon">🌐</span>
+      <div class="channel-name">Web (NOVO)</div>
+      <div class="channel-tech">Claude · GPT</div>
+    </div>
+  </div>
+
+  <div class="callout cl-info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body">
+      <h4>Mesmo cérebro, 4 portas de entrada</h4>
+      <p>Independente de qual canal você usar, a OlivIA sabe quem é você, qual é o estilo do escritório e segue as mesmas regras. As respostas são consistentes em qualquer lugar — esse é o invariante <code>P-OLIVIA-01</code> do projeto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. AS 2 VERSÕES -->
+<section id="versoes">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-icon">⚖️</span>
+    <h2>As 2 versões web — qual usar?</h2>
+  </div>
+
+  <p>Como cada um da equipe tem assinaturas diferentes, criamos duas versões — uma para quem tem <strong>Anthropic Workspace</strong> (Claude), outra para quem tem <strong>ChatGPT Plus</strong>. Use a que você tiver. As duas fazem essencialmente a mesma coisa.</p>
+
+  <div class="compare-wrap">
+
+    <div class="compare-card claude">
+      <h3>🟠 Jarbas Web (Claude)</h3>
+      <div class="platform">claude.ai/projects</div>
+      <p>Versão <strong>mais profunda</strong>. Conecta ao banco MdFlow em tempo real via MCP — então busca <strong>nos 329 modelos</strong>, <strong>1.258 blocos</strong> e <strong>1.353 jurisprudências</strong> que estão lá.</p>
+      <ul>
+        <li>Acesso direto ao banco em tempo real</li>
+        <li>Modelo Sonnet 4.6 / Opus 4.7 (mais capaz)</li>
+        <li>Consulta processo por CNJ direto no banco</li>
+        <li>Lista intimações pendentes do seu OAB</li>
+        <li>Mais lento porém mais completo</li>
+      </ul>
+      <div class="who"><strong>Para quem:</strong> Christian (CTO) e quem tiver assento no Anthropic Workspace MDX LegalTech.</div>
+    </div>
+
+    <div class="compare-card gpt">
+      <h3>🟢 Jarbas GPT (ChatGPT)</h3>
+      <div class="platform">chat.openai.com/g/...</div>
+      <p>Versão <strong>mais rápida e portátil</strong>. Não acessa o banco diretamente, mas tem um cache offline com os 30 modelos mais usados e 30 jurisprudências reais.</p>
+      <ul>
+        <li>Cache offline: 30 modelos top + 30 juris reais</li>
+        <li>Modelo GPT-4o (rápido)</li>
+        <li><strong>Web Browsing</strong> ativado (busca online)</li>
+        <li><strong>Code Interpreter</strong> ativado (cálculos)</li>
+        <li>Disponível para toda equipe (estagiários, secretárias)</li>
+      </ul>
+      <div class="who"><strong>Para quem:</strong> Heloísa, equipe de apoio e quem tem ChatGPT Plus / Team.</div>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:24px">Comparativo rápido</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Jarbas Web (Claude)</th>
+          <th>Jarbas GPT (ChatGPT)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Plataforma</td><td class="mono">claude.ai</td><td class="mono">chat.openai.com</td></tr>
+        <tr><td>Modelo de IA</td><td>Sonnet 4.6 / Opus 4.7</td><td>GPT-4o</td></tr>
+        <tr><td>Acesso ao banco MdFlow</td><td>✅ Tempo real (MCP)</td><td>❌ Cache offline</td></tr>
+        <tr><td>Modelos disponíveis</td><td>329 (todos)</td><td>30 top</td></tr>
+        <tr><td>Jurisprudências</td><td>1.353 (todas)</td><td>30 top</td></tr>
+        <tr><td>Web Browsing</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Cálculos automáticos</td><td>❌</td><td>✅ (Code Interpreter)</td></tr>
+        <tr><td>Persona switch</td><td>✅ Obrigatório</td><td>✅ Obrigatório</td></tr>
+        <tr><td>Cegueira financeira</td><td>✅</td><td>✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout cl-success">
+    <span class="callout-icon">✅</span>
+    <div class="callout-body">
+      <h4>Recomendação simples</h4>
+      <p><strong>Use o que você tiver.</strong> Os dois fazem essencialmente a mesma coisa — pipeline igual, regras iguais, qualidade equivalente. Não precisa ficar pulando entre eles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRIMEIRA INTERAÇÃO -->
+<section id="primeira">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-icon">👋</span>
+    <h2>Primeira interação — sempre se apresente</h2>
+  </div>
+
+  <div class="callout cl-warning">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-body">
+      <h4>Regra de ouro</h4>
+      <p>A OlivIA <strong>SEMPRE</strong> pergunta quem está falando antes de fazer qualquer coisa. Sem essa resposta, ela <strong>não gera petição</strong>. Isso não é frescura — é porque a fonte e a OAB mudam dependendo de quem você é.</p>
+    </div>
+  </div>
+
+  <p>Quando você abrir uma conversa nova (Claude ou ChatGPT), responda com uma das opções:</p>
+
+  <div class="persona-list">
+    <div class="persona-item"><span class="persona-tag">Christian RS</span><span class="persona-meta">OAB RS116571</span></div>
+    <div class="persona-item"><span class="persona-tag">Christian SC</span><span class="persona-meta">OAB SC074025</span></div>
+    <div class="persona-item"><span class="persona-tag">Christian SP</span><span class="persona-meta">OAB SP535101</span></div>
+    <div class="persona-item"><span class="persona-tag">Heloísa RS</span><span class="persona-meta">OAB RS131163</span></div>
+    <div class="persona-item"><span class="persona-tag">Heloísa SC</span><span class="persona-meta">OAB SC075466</span></div>
+  </div>
+
+  <p>Se você ainda não souber qual tribunal vai protocolar, pode responder só <code>Christian</code> ou <code>Heloísa</code> — a OlivIA pergunta o tribunal depois.</p>
+
+  <h3>Por que isso importa?</h3>
+  <ul>
+    <li><strong>Fonte muda:</strong> Christian usa <em>Calibri</em>, Heloísa usa <em>Georgia</em> — padrão do escritório.</li>
+    <li><strong>OAB muda:</strong> a peça vai com a OAB correta (e o número certo do tribunal).</li>
+    <li><strong>Cegueira financeira:</strong> Heloísa não vê valores em R$ de processos sob OAB do Christian, e vice-versa (LGPD).</li>
+    <li><strong>Estilo de redação:</strong> cada advogado tem um tom levemente diferente — a OlivIA respeita.</li>
+  </ul>
+
+  <h3>Como vai parecer na conversa</h3>
+  <div class="chat">
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div>
+        <div class="chat-name">Jarbas</div>
+        <div class="chat-bubble">Olá! Sou a OlivIA, sua super-agente jurídica do MdFlow. Antes de começar, me diga quem está falando: <strong>Christian</strong> (RS116571 / SC074025 / SP535101) ou <strong>Heloísa</strong> (RS131163 / SC075466)?</div>
+      </div>
+    </div>
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div>
+        <div class="chat-name">Christian</div>
+        <div class="chat-bubble">Christian RS</div>
+      </div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div>
+        <div class="chat-name">Jarbas</div>
+        <div class="chat-bubble">Confirmado: <strong>Christian Paz</strong>, OAB RS116571 (TJRS). Vou usar fonte <strong>Calibri</strong> nas peças. O que você quer fazer hoje? Gerar petição, consultar processo, triar intimação, buscar blocos ou jurisprudências?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OS 8 COMANDOS -->
+<section id="comandos">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <span class="section-icon">⌨️</span>
+    <h2>Os 8 comandos — exemplos práticos</h2>
+  </div>
+
+  <p>Você não precisa decorar comandos — pode falar com a OlivIA em linguagem natural ("preciso de uma apelação contra o Santander"). Mas se quiser ser direto, esses são os 8 atalhos disponíveis:</p>
+
+  <div class="cmd-grid">
+
+    <div class="cmd-card">
+      <span class="cmd-name">/peticao</span>
+      <p class="cmd-what"><strong>Gera uma petição completa.</strong></p>
+      <p class="cmd-when">Use quando precisar de apelação, réplica, contestação, manifestação, agravo etc.</p>
+      <div class="cmd-example">você: /peticao apelação Santander
+jarbas: Tribunal? RS, SC ou SP?
+você: RS
+jarbas: Achei 3 modelos. Qual? (1, 2 ou 3)</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/processo &lt;CNJ&gt;</span>
+      <p class="cmd-what"><strong>Consulta um processo pelo número CNJ.</strong></p>
+      <p class="cmd-when">Use quando quiser ver autor, réu, vara, status e última intimação. Só Claude (Web). No GPT, cole os dados.</p>
+      <div class="cmd-example">você: /processo 5036056-24.2024.8.21.0008
+jarbas: CNJ encontrado.
+        Réu: Nubank
+        Vara: 8ª Cível Porto Alegre
+        Última intimação: sentença improc.</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/intimacao</span>
+      <p class="cmd-what"><strong>Lista suas intimações pendentes.</strong></p>
+      <p class="cmd-when">Use de manhã para ver o que chegou no EPROC desde ontem. Só Claude (Web).</p>
+      <div class="cmd-example">você: /intimacao
+jarbas: Christian RS — 7 pendentes
+🔴 Sentença improc. (CNJ ...) — 2h
+🔴 Penhora online (CNJ ...) — 4h
+🟡 Despacho (CNJ ...) — ontem</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/triagem</span>
+      <p class="cmd-what"><strong>Classifica uma intimação que você cola.</strong></p>
+      <p class="cmd-when">Recebeu algo no EPROC e quer saber se é urgente, o que é, o que fazer? Cole o texto.</p>
+      <div class="cmd-example">você: /triagem
+"Decisão: JULGO IMPROCEDENTE..."
+jarbas: 🔴 B - prazo_recursal
+Sentença improcedente. Réu: Nubank.
+Prazo: 15 dias úteis para apelação.</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/decisao</span>
+      <p class="cmd-what"><strong>Lista decisões favoráveis recentes.</strong></p>
+      <p class="cmd-when">Útil para preparar cumprimento de sentença ou ver estatística do mês.</p>
+      <div class="cmd-example">você: /decisao
+jarbas: Heloísa RS — 12 favoráveis (30d)
+- 5036... (Bradesco) R$ 5.000
+- 5042... (Itaú) R$ 8.000
+- ...</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/blocos &lt;tema&gt;</span>
+      <p class="cmd-what"><strong>Busca blocos de texto reutilizáveis.</strong></p>
+      <p class="cmd-when">Quer um parágrafo já redigido sobre um tema específico? Tipo "cheque especial assinatura frágil".</p>
+      <div class="cmd-example">você: /blocos cheque especial
+jarbas: 5 blocos encontrados:
+1. "Análise extrato/evolução"
+2. "Assinatura eletrônica frágil"
+3. "Saldo positivo incompatível"</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/juris &lt;tema&gt;</span>
+      <p class="cmd-what"><strong>Busca jurisprudências reais do acervo.</strong></p>
+      <p class="cmd-when">Use quando precisar fundamentar uma tese. Sempre retorna juris real (R-01: nunca inventa).</p>
+      <div class="cmd-example">você: /juris dano moral negativação STJ
+jarbas: 4 juris reais (vault_code):
+1. STJ-2024-001 — REsp 1.737.428
+   "in re ipsa nas hipóteses..."</div>
+    </div>
+
+    <div class="cmd-card">
+      <span class="cmd-name">/modelos &lt;tipo&gt;</span>
+      <p class="cmd-what"><strong>Lista modelos de petição disponíveis.</strong></p>
+      <p class="cmd-when">Quer ver quais apelações o escritório já tem pronto pra adaptar? Use isso.</p>
+      <div class="cmd-example">você: /modelos apelacao
+jarbas: 88 modelos no banco. Top 10:
+1. Apelação Santander Cheque Especial
+2. Apelação Nubank Empréstimo
+3. ...</div>
+    </div>
+
+  </div>
+
+  <div class="callout cl-info">
+    <span class="callout-icon">💬</span>
+    <div class="callout-body">
+      <h4>Não precisa começar com /</h4>
+      <p>Você também pode falar normalmente — "preciso de uma apelação contra o Santander", "olha essa intimação aqui", "que decisões favoráveis tive nos últimos 30 dias?". A OlivIA entende.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. GERAR PETIÇÃO -->
+<section id="peticao">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <span class="section-icon">📝</span>
+    <h2>Gerar uma petição — passo a passo</h2>
+  </div>
+
+  <p>O comando <code>/peticao</code> segue um pipeline de <strong>5 etapas</strong>. A OlivIA conduz você por cada uma — você só vai respondendo até a peça ficar pronta:</p>
+
+  <div class="pipeline">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">ENTREVISTA — Tipo & Empresa</div>
+        <div class="step-desc">"Que tipo de peça? Apelação? Réplica? Contra qual empresa? Qual tribunal?"</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">ANÁLISE — Provas & Tópicos</div>
+        <div class="step-desc">"Cole as provas, qualificação, contestação. Vou identificar tópicos a enfrentar e aplicar o Playbook IF."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">PLANO — Estrutura</div>
+        <div class="step-desc">"Aqui está o plano em 10 bullets (preliminares, mérito, pedidos). Pode prosseguir?"</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">GERAÇÃO — Composição</div>
+        <div class="step-desc">Busca modelo + blocos + jurisprudências reais e monta a peça em Markdown rico.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">ENTREGA — Word-ready</div>
+        <div class="step-desc">Entrega a peça pronta para colar no Word com formatação preservada.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Exemplo completo — apelação Santander (RS)</h3>
+
+  <div class="chat">
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div><div class="chat-name">Christian</div><div class="chat-bubble">/peticao apelação Santander</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">Tribunal? (RS, SC ou SP)</div></div>
+    </div>
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div><div class="chat-name">Christian</div><div class="chat-bubble">RS</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">Achei 3 modelos de Apelação Santander para Christian RS:
+1. Apelação Santander — Cheque Especial
+2. Apelação Santander — Negativação após pagamento
+3. Apelação Santander — Saldo devedor sem demonstrativo
+
+Qual? (1, 2 ou 3 — ou "monta do zero")</div></div>
+    </div>
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div><div class="chat-name">Christian</div><div class="chat-bubble">1</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">Cole as provas (sentença, contestação, extratos, restrição). Em seguida pergunto o que falta.</div></div>
+    </div>
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div><div class="chat-name">Christian</div><div class="chat-bubble">[cola contestação + extratos + sentença]</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">Analisei. Aplicando <strong>Playbook IF (Instituições Financeiras) v5</strong>.
+
+<strong>Tópicos identificados:</strong>
+• Saldo positivo incompatível com restrição (Regra 12)
+• Assinatura eletrônica frágil na proposta (Regra 11)
+• Litigância de má-fé condenada em 5% — impugnar (Regra 10)
+• Preliminar tentativa extrajudicial — impugnar (Regra 9)
+
+<strong>Plano da peça (10 bullets):</strong>
+1. Preliminar — afastamento da multa por má-fé
+2. Preliminar — impugnação à tentativa extrajudicial
+3. Mérito — origem real da lide vs narrativa
+4. Mérito — fragilidade da assinatura eletrônica
+5. Mérito — extrato 11/2024 saldo R$ 218,88
+6. Mérito — saldo atual R$ 24,00 positivo (DOC-IF-013)
+7. Mérito — incompatibilidade com R$ 479,21 inscrito
+8. Pedidos — reforma + dano moral majorado
+9. Honorários sucumbenciais
+10. Encerramento
+
+Pode prosseguir?</div></div>
+    </div>
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div><div class="chat-name">Christian</div><div class="chat-bubble">ok</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">[busca 4 jurisprudências reais via banco — vault_code TJRS-2024-117, STJ-2023-088, ...]
+[busca 6 blocos de texto curados]
+[monta peça em Markdown rico, ~12 páginas]
+
+✅ <strong>Apelação pronta.</strong> Markdown rico abaixo.
+
+💡 Cole no Word com <strong>Cmd+Shift+V</strong> para preservar formatação.
+Para DOCX final formatado OAB Calibri, abra <code>/olivia</code> no MdFlow.</div></div>
+    </div>
+  </div>
+
+  <div class="callout cl-primary">
+    <span class="callout-icon">📋</span>
+    <div class="callout-body">
+      <h4>Como colar no Word preservando formatação</h4>
+      <p><strong>Mac:</strong> <span class="kbd">⌘ + Shift + V</span> &nbsp;·&nbsp; <strong>Windows:</strong> <span class="kbd">Ctrl + Shift + V</span></p>
+      <p>Esse atalho cola "mantendo a formatação de origem". O Word respeita títulos, negritos e listas. Para DOCX final 100% formatado OAB (com Calibri 12pt, espaçamento 1.5, recuos), use <code>/olivia</code> direto no MdFlow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TRIAGEM -->
+<section id="triagem">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <span class="section-icon">🚦</span>
+    <h2>Triagem de intimação — passo a passo</h2>
+  </div>
+
+  <p>Recebeu uma intimação no EPROC e quer saber rapidamente se é urgente, o que significa e o que fazer? Use <code>/triagem</code>. A OlivIA classifica em <strong>7 categorias (A-G)</strong> usando a mesma taxonomia da Cecília (que faz triagem 24/7 sozinha no Mac Mini).</p>
+
+  <h3>Como funciona</h3>
+  <ol>
+    <li>Você cola o texto da intimação (ou prints/eventos do EPROC)</li>
+    <li>A OlivIA classifica: A (urgência operacional) até G (extinção/sentença sem mérito)</li>
+    <li>Sugere ação concreta + prazo + nível de urgência (🔴 alta / 🟡 média / 🟢 baixa)</li>
+  </ol>
+
+  <h3>3 exemplos rápidos</h3>
+
+  <div class="chat">
+    <div class="chat-msg user">
+      <div class="chat-avatar user">HM</div>
+      <div><div class="chat-name">Heloísa</div><div class="chat-bubble">/triagem
+"Determino o bloqueio via SisbaJud no valor de R$ 47.200,00 contra o executado..."</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">🔴 <strong>A — Urgência operacional / Penhora</strong>
+Bloqueio SisbaJud determinado. Cliente pode receber notificação do banco hoje.
+<strong>Ação:</strong> Acompanhar resposta SisbaJud (5 dias úteis). Se penhora positiva, manifestação em até 15 dias.
+<strong>Urgência:</strong> 🔴 ALTA — comunicar parte hoje.</div></div>
+    </div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-msg user">
+      <div class="chat-avatar user">CP</div>
+      <div><div class="chat-name">Christian</div><div class="chat-bubble">/triagem
+"Sentença: JULGO PROCEDENTE o pedido inicial para condenar a parte ré ao pagamento de R$ 12.000,00 a título de danos morais..."</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">🟢 <strong>D — Vitória / Sentença favorável</strong>
+Sentença procedente. Indenização R$ 12.000 dano moral.
+<strong>Ação:</strong> (1) Aguardar trânsito em julgado ou recurso da ré. (2) Avisar cliente. (3) Preparar cumprimento de sentença assim que transitar.
+<strong>Urgência:</strong> 🟢 BAIXA — só monitorar prazo de recurso da ré (15 dias úteis).</div></div>
+    </div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-msg user">
+      <div class="chat-avatar user">HM</div>
+      <div><div class="chat-name">Heloísa</div><div class="chat-bubble">/triagem
+"Despacho: Aguarde-se o cumprimento da decisão anterior. Intimem-se."</div></div>
+    </div>
+    <div class="chat-msg bot">
+      <div class="chat-avatar bot">OL</div>
+      <div><div class="chat-name">Jarbas</div><div class="chat-bubble">⚪ <strong>F — Despacho ruído / Sem ação</strong>
+Despacho de mero expediente. Não exige resposta, não conta prazo.
+<strong>Ação:</strong> Marcar como lido e seguir. Pode ignorar com segurança.
+<strong>Urgência:</strong> ⚪ NENHUMA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COMO FOI TREINADA -->
+<section id="treinada">
+  <div class="section-head">
+    <span class="section-num">07</span>
+    <span class="section-icon">🎓</span>
+    <h2>Como ela foi treinada (transparência)</h2>
+  </div>
+
+  <p>A OlivIA <strong>não inventa</strong>. Ela foi alimentada com material real do escritório, construído ao longo de anos pela equipe. Quando ela responde algo, está combinando peças desse acervo:</p>
+
+  <div class="train-grid">
+    <div class="train-stat"><div class="train-num">329</div><div class="train-lbl">Modelos de petição</div></div>
+    <div class="train-stat"><div class="train-num">1.258</div><div class="train-lbl">Blocos de texto</div></div>
+    <div class="train-stat"><div class="train-num">1.353</div><div class="train-lbl">Jurisprudências reais</div></div>
+    <div class="train-stat"><div class="train-num">16</div><div class="train-lbl">Playbooks</div></div>
+    <div class="train-stat"><div class="train-num">264</div><div class="train-lbl">Treinamentos</div></div>
+    <div class="train-stat"><div class="train-num">10.315</div><div class="train-lbl">Playbooks Cecília</div></div>
+  </div>
+
+  <h3>Playbook v5 Instituições Financeiras — destaque</h3>
+  <p>Recentemente a equipe escreveu um playbook específico para casos contra <strong>bancos, fintechs, financeiras e bureaus de crédito</strong> (Nubank, Santander, Bradesco, Itaú, BB, Crefisa, Serasa, SPC, Boa Vista etc.). São <strong>13 regras estruturadas</strong> a partir de casos reais — ele orienta como a OlivIA analisa cada peça contra IF:</p>
+
+  <div class="rules">
+    <div class="rule"><div class="rule-id">Regra 3</div><div class="rule-desc">Postura defensiva agressiva (litigância predatória, NUMOPEDE) — enfrentar, não ignorar</div></div>
+    <div class="rule"><div class="rule-id">Regra 4</div><div class="rule-desc">Identificar objeto real da lide pela <strong>restrição da inicial</strong>, não pela narrativa da contestação</div></div>
+    <div class="rule"><div class="rule-id">Regra 5</div><div class="rule-desc">Separar relação jurídica geral × contratação específica do débito</div></div>
+    <div class="rule"><div class="rule-id">Regra 6</div><div class="rule-desc">Empréstimo pessoal — contrato padrão e quadro-resumo NÃO bastam</div></div>
+    <div class="rule"><div class="rule-id">Regra 7</div><div class="rule-desc">Verificar liberação efetiva do valor e evolução do débito no extrato</div></div>
+    <div class="rule"><div class="rule-id">Regra 9</div><div class="rule-desc">Réplica — impugnar TODAS as preliminares, uma a uma</div></div>
+    <div class="rule"><div class="rule-id">Regra 10</div><div class="rule-desc">Litigância de má-fé — sempre impugnar em apelação (afastamento ou redução para 1%)</div></div>
+    <div class="rule"><div class="rule-id">Regra 11</div><div class="rule-desc">Cheque especial — analisar contratação do limite + assinatura eletrônica</div></div>
+    <div class="rule"><div class="rule-id">Regra 12</div><div class="rule-desc">Comparar restrição × contestação × extratos: origem, evolução, dívida atual</div></div>
+    <div class="rule"><div class="rule-id">Regra 13</div><div class="rule-desc">Prints sempre integrados ao texto, com introdução e conclusão</div></div>
+  </div>
+
+  <div class="callout cl-primary">
+    <span class="callout-icon">🎯</span>
+    <div class="callout-body">
+      <h4>Por isso ela não dá respostas genéricas</h4>
+      <p>A OlivIA conhece os 13 documentos reais (DOC-IF-001 a 013) usados em casos do escritório. Ela cita esses DOC-IF ao gerar peças, e adapta argumentação ao caso concreto — <strong>generaliza o método, não copia conclusão</strong>. Esse é o diferencial frente a um GPT genérico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. REGRAS -->
+<section id="regras">
+  <div class="section-head">
+    <span class="section-num">08</span>
+    <span class="section-icon">📜</span>
+    <h2>Regras que a OlivIA segue</h2>
+  </div>
+
+  <p>A OlivIA tem 15 regras máximas (R-01 a R-15) herdadas do projeto SOUL — comportamentos que ela <strong>nunca</strong> viola. As mais importantes para você conhecer:</p>
+
+  <div class="rules">
+    <div class="rule critical">
+      <div class="rule-id">R-01</div>
+      <div class="rule-desc"><strong>Nunca inventa jurisprudência.</strong> Se não achar no acervo, ela te avisa: "não tenho juris real para isso, busque manualmente". Nunca cita REsp ou súmula que não existe.</div>
+    </div>
+    <div class="rule critical">
+      <div class="rule-id">R-02</div>
+      <div class="rule-desc"><strong>Persona switch obrigatório.</strong> Sem você dizer quem é, ela não gera petição.</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-03</div>
+      <div class="rule-desc">Aplica fonte do advogado: <em>Calibri</em> (Christian) ou <em>Georgia</em> (Heloísa).</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-04</div>
+      <div class="rule-desc">Usa modelos do escritório como base, não cria do zero quando há modelo aplicável.</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-05</div>
+      <div class="rule-desc">Aplica o Playbook IF quando ré for instituição financeira.</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-06</div>
+      <div class="rule-desc">Mascara CPF e dados sensíveis em respostas longas (LGPD).</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-07</div>
+      <div class="rule-desc">Cega valores R$ se você não tiver acesso financeiro à OAB do processo.</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-12</div>
+      <div class="rule-desc">Respeita seu pedido de tom: agressivo, equilibrado ou conservador. É só falar.</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-14</div>
+      <div class="rule-desc">Sem emojis em peças finais (Word-ready).</div>
+    </div>
+    <div class="rule">
+      <div class="rule-id">R-15</div>
+      <div class="rule-desc">Output sempre Word-ready (Markdown rico + HTML alternativo).</div>
+    </div>
+  </div>
+
+  <div class="callout cl-danger">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body">
+      <h4>R-01 é sagrada — ela NUNCA inventa juris</h4>
+      <p>Se você precisa de jurisprudência sobre tema que não está no acervo, a OlivIA <strong>te avisa</strong> em vez de inventar. Use o Web Browsing do GPT (ou o JusBrasil) para buscar manualmente. Petição com juris falsa é problema sério na OAB.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. NÃO FAZ -->
+<section id="nao-faz">
+  <div class="section-head">
+    <span class="section-num">09</span>
+    <span class="section-icon">⛔</span>
+    <h2>O que a OlivIA NÃO faz</h2>
+  </div>
+
+  <p>Saber o que a OlivIA Web/GPT não faz é tão importante quanto saber o que ela faz. Para essas tarefas, use outro canal:</p>
+
+  <div class="dodont">
+    <div class="dont-list">
+      <h4>Não faz</h4>
+      <ul>
+        <li><strong>Não gera DOCX final.</strong> Entrega Markdown/HTML pronto pro Word</li>
+        <li><strong>Não cria atividade no MdFlow.</strong> Use MdFlow direto</li>
+        <li><strong>Não substitui Cecília</strong> — ela faz triagem 24/7 sozinha no Mac Mini</li>
+        <li><strong>Não inventa jurisprudência</strong> (R-01)</li>
+        <li><strong>Não dá conselho jurídico final</strong> — sempre revisar com advogado responsável</li>
+        <li><strong>Não edita banco</strong> — só leitura via MCP (Claude)</li>
+        <li><strong>Não dispara webhooks n8n</strong> — não envia mensagem por você</li>
+      </ul>
+    </div>
+    <div class="do-list">
+      <h4>Para isso, use:</h4>
+      <ul>
+        <li><strong>DOCX final OAB Calibri</strong> → <code>/olivia</code> no MdFlow</li>
+        <li><strong>Criar atividade</strong> → MdFlow rota <code>/atividades</code></li>
+        <li><strong>Triagem automática 24/7</strong> → Cecília (já roda sozinha)</li>
+        <li><strong>Buscar juris fora do acervo</strong> → Web Browsing do GPT ou JusBrasil</li>
+        <li><strong>Decisão final do caso</strong> → revisar com Christian/Heloísa</li>
+        <li><strong>Editar dados do processo</strong> → MdFlow direto</li>
+        <li><strong>Enviar WhatsApp ao cliente</strong> → MdZap no MdFlow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CEGUEIRA FINANCEIRA -->
+<section id="cegueira">
+  <div class="section-head">
+    <span class="section-num">10</span>
+    <span class="section-icon">🔒</span>
+    <h2>Cegueira financeira (LGPD)</h2>
+  </div>
+
+  <p>Para proteção de privacidade entre os advogados do escritório, a OlivIA aplica automaticamente uma regra chamada <strong>cegueira financeira</strong> (princípio P-06 do MdFlow):</p>
+
+  <ul>
+    <li><strong>Heloísa</strong> não vê valores em <code>R$</code> de processos sob OAB do <strong>Christian</strong></li>
+    <li><strong>Christian</strong> não vê valores em <code>R$</code> de processos sob OAB exclusiva da <strong>Heloísa</strong></li>
+    <li>Estagiários e secretárias têm cegueira aplicada conforme permissão configurada no MdFlow</li>
+  </ul>
+
+  <p>Quando a cegueira está ativa, valores aparecem como <code>R$ ●●●●●</code> em respostas, listas de processos, decisões financeiras e qualquer conteúdo da OlivIA. <strong>É automático — você não precisa configurar nada.</strong></p>
+
+  <div class="callout cl-info">
+    <span class="callout-icon">🔐</span>
+    <div class="callout-body">
+      <h4>Por que isso existe?</h4>
+      <p>Cada advogado responde por sua OAB. Manter os ganhos financeiros separados é parte da arquitetura multi-tenant do MdFlow e está alinhado com a LGPD. Se você precisa ver valores de processo de outro advogado por motivo legítimo, fale com o admin (Christian).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. QUANDO USAR -->
+<section id="quando">
+  <div class="section-head">
+    <span class="section-num">11</span>
+    <span class="section-icon">🧭</span>
+    <h2>Quando usar Web vs MdFlow vs Telegram</h2>
+  </div>
+
+  <p>Os 4 canais da OlivIA não competem entre si — eles atendem cenários diferentes. Use o que faz mais sentido pro seu momento:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Cenário</th>
+          <th>Canal recomendado</th>
+          <th>Por quê</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Estou no MdFlow gerando petição completa</td>
+          <td><span class="tag">/olivia MdFlow</span></td>
+          <td>DOCX final formatado OAB com Calibri/Georgia</td>
+        </tr>
+        <tr>
+          <td>Estou no terminal/Mac com MdOs</td>
+          <td><span class="tag">MdOs CLI</span></td>
+          <td>Workflow técnico com comandos diretos</td>
+        </tr>
+        <tr>
+          <td>Estou no aeroporto / em mobilidade</td>
+          <td><span class="tag">Telegram @olivia_mdbot</span></td>
+          <td>Funciona no celular sem MdFlow aberto</td>
+        </tr>
+        <tr>
+          <td>Estou no navegador, tenho Claude</td>
+          <td><span class="tag">Jarbas Web (Claude)</span></td>
+          <td>Acesso ao banco em tempo real (MCP)</td>
+        </tr>
+        <tr>
+          <td>Estou no navegador, tenho ChatGPT</td>
+          <td><span class="tag">Jarbas GPT</span></td>
+          <td>Mais rápido, com Web Browsing + cálculos</td>
+        </tr>
+        <tr>
+          <td>Triagem rápida de uma intimação</td>
+          <td><span class="tag">Web</span> ou <span class="tag">Telegram</span></td>
+          <td>Cole texto, recebe classificação em segundos</td>
+        </tr>
+        <tr>
+          <td>Buscar 1 modelo e adaptar manualmente</td>
+          <td><span class="tag">Jarbas Web</span></td>
+          <td>Busca nos 329 modelos do banco</td>
+        </tr>
+        <tr>
+          <td>Cálculo INPC + juros para cumprimento</td>
+          <td><span class="tag">Jarbas GPT</span></td>
+          <td>Code Interpreter executa Python</td>
+        </tr>
+        <tr>
+          <td>Quero protocolar petição final no Tribunal</td>
+          <td><span class="tag">/olivia MdFlow</span></td>
+          <td>Único canal que gera DOCX OAB-ready</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 12. DICAS -->
+<section id="dicas">
+  <div class="section-head">
+    <span class="section-num">12</span>
+    <span class="section-icon">💡</span>
+    <h2>Dicas de uso</h2>
+  </div>
+
+  <div class="tips">
+    <div class="tip">
+      <div class="tip-num">Tip 1</div>
+      <div class="tip-body">
+        <div class="tip-title">Cole a contestação inteira sem medo</div>
+        <div class="tip-desc">Mesmo que tenha 30+ páginas, a OlivIA aguenta (Sonnet 4.6 e GPT-4o têm contexto enorme). Só avise: "vou colar contestação extensa" para ela já se preparar.</div>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">Tip 2</div>
+      <div class="tip-body">
+        <div class="tip-title">No GPT — use Web Browsing para juris fora do acervo</div>
+        <div class="tip-desc">Se a OlivIA GPT te disser "não tenho juris real sobre isso", peça: "pesquise no JusBrasil [tema] no [tribunal]". Ela usa Web Browsing pra buscar. Mas atenção: juris encontrada via browsing é responsabilidade sua validar antes de usar.</div>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">Tip 3</div>
+      <div class="tip-body">
+        <div class="tip-title">No GPT — use Code Interpreter para cálculos</div>
+        <div class="tip-desc">Para cumprimento de sentença com INPC + juros, peça: <em>"calcula INPC sobre R$ 5.000 desde 2024-04-15 até hoje, com juros de 1% ao mês"</em>. O GPT executa Python e te dá o valor formatado.</div>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">Tip 4</div>
+      <div class="tip-body">
+        <div class="tip-title">Se ela errar algo, fale o que você queria</div>
+        <div class="tip-desc">"Não, eu queria mais agressivo" / "Pode incluir o argumento da boa-fé objetiva?" / "Reescreve o pedido 3 com mais detalhe". Ela aprende no contexto da conversa e refaz.</div>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">Tip 5</div>
+      <div class="tip-body">
+        <div class="tip-title">Defina o tom da peça (R-12)</div>
+        <div class="tip-desc">Quer petição mais agressiva? Mais conservadora? Mais técnica? Fale antes de gerar. Por padrão, a OlivIA usa <em>tom equilibrado</em>. Diga "tom agressivo" ou "tom conservador" para ajustar.</div>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">Tip 6</div>
+      <div class="tip-body">
+        <div class="tip-title">Não cole CPF de cliente que não autorizou</div>
+        <div class="tip-desc">Workspace Anthropic e ChatGPT Team não usam suas conversas pra treinar IA. Mesmo assim, mascare CPF com <code>***.***.***-XX</code> antes de colar quando possível. Boa prática LGPD.</div>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">Tip 7</div>
+      <div class="tip-body">
+        <div class="tip-title">Petição enorme? Peça em partes</div>
+        <div class="tip-desc">Se quiser uma peça muito grande, peça em pedaços: "gera só os pedidos primeiro" → depois "agora os fundamentos do mérito 1" → etc. Fica mais fácil revisar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. ERROS -->
+<section id="errar">
+  <div class="section-head">
+    <span class="section-num">13</span>
+    <span class="section-icon">🐛</span>
+    <h2>Quando ela errar</h2>
+  </div>
+
+  <p>A OlivIA <strong>ainda erra às vezes</strong> — é IA, não é mágica. Quando isso acontecer, você nos ajuda muito reportando. Christian usa esses relatos para atualizar o System Prompt e os anexos da OlivIA.</p>
+
+  <h3>Como reportar</h3>
+  <ol>
+    <li>Manda print da conversa</li>
+    <li>Conta o que <strong>você esperava</strong> que ela fizesse</li>
+    <li>Conta o que ela <strong>respondeu</strong></li>
+    <li>Indica qual versão usou: <strong>Web (Claude)</strong> ou <strong>GPT (ChatGPT)</strong></li>
+    <li>Manda para o Christian:</li>
+  </ol>
+
+  <div class="contact-card">
+    <div class="contact-row">
+      <span class="contact-name">Christian Paz</span>
+      <span class="contact-channel">Telegram @christian_paz</span>
+      <span class="contact-channel">contato@perinottipazadvogados.com</span>
+    </div>
+  </div>
+
+  <div class="callout cl-success">
+    <span class="callout-icon">🌱</span>
+    <div class="callout-body">
+      <h4>Errar é parte do aprendizado dela</h4>
+      <p>Cada feedback que vocês mandam vira <strong>treinamento real</strong> que melhora a OlivIA pra todo mundo. Não tem reporte "bobo". Se algo te incomodou ou te decepcionou, conta. A gente conserta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14. PRIVACIDADE -->
+<section id="privacidade">
+  <div class="section-head">
+    <span class="section-num">14</span>
+    <span class="section-icon">🛡️</span>
+    <h2>Privacidade</h2>
+  </div>
+
+  <ul>
+    <li><strong>Conversas privadas por usuário.</strong> Sua conversa no Claude/GPT é só sua — Christian (admin) só vê auditoria de uso, não vê o conteúdo.</li>
+    <li><strong>Workspaces Team/Enterprise não treinam com suas conversas.</strong> Tanto Anthropic Workspace quanto ChatGPT Team têm política de não treinamento — pode usar tranquilo para trabalho.</li>
+    <li><strong>LGPD — cuidado com CPF de clientes.</strong> Não cole dados pessoais de cliente que não tenha autorizado IA-assistance. Quando possível, mascare antes.</li>
+    <li><strong>Não cole senha, token, chave de acesso.</strong> Nunca. Em lugar nenhum.</li>
+    <li><strong>Sem n8n, sem WhatsApp.</strong> A OlivIA Web/GPT não dispara mensagem para cliente. Para isso, use MdZap no MdFlow.</li>
+  </ul>
+</section>
+
+<!-- 15. ROADMAP -->
+<section id="roadmap">
+  <div class="section-head">
+    <span class="section-num">15</span>
+    <span class="section-icon">🚀</span>
+    <h2>Próximos passos</h2>
+  </div>
+
+  <p>O Jarbas Web e o Jarbas GPT estão na <strong>v1</strong>. Próximas atualizações já planejadas:</p>
+
+  <ul>
+    <li><strong>Atualização mensal</strong> dos modelos e jurisprudências (sincroniza acervo do banco com cache offline do GPT)</li>
+    <li><strong>Skills nativas no Claude</strong> (D-JW-03 — plano futuro): substitui sugestões de comando por skills do tipo <code>/peticao</code> oficial</li>
+    <li><strong>Action OpenAPI no GPT</strong>: substituir cache offline por consulta fresh ao banco (similar ao MCP do Claude). Custo ~1 dia de dev</li>
+    <li><strong>Mais playbooks por área</strong>: imobiliário, trabalhista, família — quando a equipe começar a operar nessas áreas</li>
+    <li><strong>Integração com EPROC</strong> via JARBAS para puxar intimações novas direto na conversa Web</li>
+  </ul>
+
+  <div class="callout cl-info">
+    <span class="callout-icon">📅</span>
+    <div class="callout-body">
+      <h4>Updates anunciados no chat da equipe</h4>
+      <p>Sempre que houver atualização (modelo novo, regra nova, anexo refeito), Christian avisa no grupo da equipe. Você não precisa fazer nada — atualização é automática no Claude e o GPT puxa do anexo refeito.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16. CONTATO -->
+<section id="contato">
+  <div class="section-head">
+    <span class="section-num">16</span>
+    <span class="section-icon">📞</span>
+    <h2>Contato e suporte</h2>
+  </div>
+
+  <div class="contact-card">
+    <h3 style="margin-bottom:14px">Christian Paz <span class="tag">CTO · Admin</span></h3>
+    <div class="contact-row">
+      <span class="contact-channel">Telegram @christian_paz</span>
+      <span class="contact-channel">contato@perinottipazadvogados.com</span>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:10px;margin-bottom:0">Para reportar erros da OlivIA, pedir convites para Workspace Anthropic, sugerir novos playbooks ou tirar dúvidas técnicas.</p>
+  </div>
+
+  <div class="contact-card">
+    <h3 style="margin-bottom:14px">Heloísa Miglioranza Schmitt <span class="tag">Advogada</span></h3>
+    <div class="contact-row">
+      <span class="contact-channel">Contato secundário via Christian</span>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:10px;margin-bottom:0">Para dúvidas sobre uso prático no dia a dia, formatação de peças, persona switch.</p>
+  </div>
+
+  <div class="callout cl-primary">
+    <span class="callout-icon">🤝</span>
+    <div class="callout-body">
+      <h4>Use a OlivIA com confiança</h4>
+      <p><strong>Errar é parte do aprendizado dela — e do nosso.</strong> Quanto mais a equipe usa, mais ela melhora. Não tenha medo de testar, perguntar, pedir reformulação. Cada interação ajuda a OlivIA a se tornar a super-agente jurídica que o escritório precisa.</p>
+      <p style="margin-top:8px;color:var(--text-muted)">Bem-vindo ao Jarbas. Bom trabalho.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">🐙 Jarbas 2.0 · OlivIA · MDX LegalTech</div>
+  <div>Manual da Equipe v1 · 2026-04-25 · Self-contained · ~120KB</div>
+  <div style="margin-top:6px">Christian Paz (CTO) · Heloísa Miglioranza Schmitt · Equipe MDX LegalTech / Midas Solução em Crédito</div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('scrollTop');
+  function onScroll(){
+    if (window.scrollY > 600) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+
+</body>
+</html>
